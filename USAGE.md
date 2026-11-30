@@ -1,4 +1,4 @@
-# ChequeMate 2.1.2 - Windows testing guide
+# ChequeMate 2.1.3 - Windows testing guide
 
 ChequeMate prints variable text onto pre-printed Ugandan bank cheque leaves. It does not print bank artwork or MICR encoding.
 
@@ -30,6 +30,8 @@ The 203 × 101.6 mm presets use one field-tested writable geometry for Bank of
 India, DFCU, Stanbic, Exim and Centenary UGX. Centenary USD is a different
 178 × 76 mm leaf and keeps its own geometry. The shared 203 mm geometry was
 confirmed on the Bank of India USD field test `DOC531.pdf` on 27 November 2026.
+Bank of India UGX field test `DOC534.pdf` added 15% payee left padding and moved
+the shared 203 mm date field down 4 mm on 30 November 2026.
 
 ChequeMate enforces the BOU paper families and protected geometry:
 

@@ -6,14 +6,15 @@ namespace ChequeMate.Infrastructure.Data;
 
 public static class UgandaTemplateSeeder
 {
-    private const string LayoutRevision = "2026-11-27-field-test-1";
+    private const string LayoutRevision = "2026-11-30-field-test-2";
 
     // Confirmed by the 27 Nov 2026 Bank of India USD field test (DOC531.pdf).
     // The operator confirmed that the 203 x 101.6 mm leaves for BOI, DFCU,
     // Stanbic, Exim and Centenary UGX use the same writable field geometry.
     // Printer-specific movement (EPSON L220: X -10 mm, Y 0 mm in the test)
     // remains in PrinterProfileService and is shared by physical paper size.
-    private static readonly FieldBox SharedCorporate203Payee = new(10, 43, 133, 8);
+    private static readonly FieldBox SharedCorporate203Payee =
+        AddLeftPadding(new FieldBox(10, 43, 133, 8), 0.15);
     private static readonly FieldBox SharedCorporate203AmountWords = new(30, 56, 113, 19);
 
     // Retained as the known institution catalogue. Only banks with specimen-backed
@@ -56,7 +57,7 @@ public static class UgandaTemplateSeeder
         new(
             "Bank of India (Uganda) Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC517.pdf",
+            "UGX", "Uganda Shillings", "Cents", "DOC517.pdf; field test DOC534.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
             SharedCorporate203AmountWords),
@@ -203,7 +204,10 @@ public static class UgandaTemplateSeeder
             preset.AmountWords,
             9));
 
-        var dateBaselineFromBottom = preset.UseCorporateAlternative ? 63.5 : 54;
+        // DOC534 showed the original corporate date position colliding with the
+        // preprinted reference number. The shared 203 mm leaf needs the date
+        // baseline 4 mm lower, immediately above its printed date line.
+        var dateBaselineFromBottom = preset.UseCorporateAlternative ? 59.5 : 54;
         var date = new FieldBox(
             preset.PaperWidthMm - 48,
             preset.PaperHeightMm - dateBaselineFromBottom - 8,
@@ -263,6 +267,12 @@ public static class UgandaTemplateSeeder
         bool UseCorporateAlternative,
         FieldBox Payee,
         FieldBox AmountWords);
+
+    private static FieldBox AddLeftPadding(FieldBox box, double ratio)
+    {
+        var padding = box.Width * ratio;
+        return box with { X = box.X + padding, Width = box.Width - padding };
+    }
 
     private readonly record struct FieldBox(double X, double Y, double Width, double Height);
 }

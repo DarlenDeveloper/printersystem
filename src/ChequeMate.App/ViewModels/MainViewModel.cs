@@ -5,6 +5,12 @@ namespace ChequeMate.App.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+    public string ApplicationVersion =>
+        typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "unknown";
+
+    public string WindowTitle =>
+        $"ChequeMate {ApplicationVersion} - Cheque Printing System";
+
     [ObservableProperty]
     private object? _currentView;
 

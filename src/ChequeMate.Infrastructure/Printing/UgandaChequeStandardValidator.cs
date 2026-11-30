@@ -81,9 +81,11 @@ public static class UgandaChequeStandardValidator
             {
                 var normalBaseline = template.PaperHeightMm - 54;
                 var corporateBaseline = template.PaperHeightMm - 63.5;
+                var fieldTestedCorporateBaseline = template.PaperHeightMm - 59.5;
                 if (!Within(right, template.PaperWidthMm - 5, HorizontalToleranceMm) ||
                     (!Within(bottom, normalBaseline, VerticalToleranceMm) &&
-                     !Within(bottom, corporateBaseline, VerticalToleranceMm)))
+                     !Within(bottom, corporateBaseline, VerticalToleranceMm) &&
+                     !Within(bottom, fieldTestedCorporateBaseline, VerticalToleranceMm)))
                 {
                     return $"Field '{label}' does not match a BOU date-line position.";
                 }

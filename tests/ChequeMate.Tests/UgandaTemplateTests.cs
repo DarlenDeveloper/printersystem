@@ -105,13 +105,15 @@ public class UgandaTemplateTests
         foreach (var template in sharedTemplates)
         {
             var payee = template.Fields.Single(field => field.FieldType == FieldType.Payee);
-            Assert.Equal((10d, 43d, 133d, 8d),
+            Assert.Equal((29.95d, 43d, 113.05d, 8d),
                 (payee.PositionXMm, payee.PositionYMm, payee.WidthMm, payee.HeightMm));
 
             var words = template.Fields.Single(field => field.FieldType == FieldType.AmountInWords);
             Assert.Equal((30d, 56d, 113d, 19d),
                 (words.PositionXMm, words.PositionYMm, words.WidthMm, words.HeightMm));
-            Assert.Equal("2026-11-27-field-test-1", template.LayoutRevision);
+            var date = template.Fields.Single(field => field.FieldType == FieldType.Date);
+            Assert.Equal(34.1, date.PositionYMm, 3);
+            Assert.Equal("2026-11-30-field-test-2", template.LayoutRevision);
         }
 
         var centenaryUsd = await db.ChequeTemplates
