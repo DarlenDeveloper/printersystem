@@ -64,11 +64,11 @@ public static class UgandaChequeStandardValidator
 
             if (field.FieldType == FieldType.AmountInFigures)
             {
-                var expectedLeft = template.PaperWidthMm - 46;
                 var normalTop = template.PaperHeightMm - 44;
                 var corporateTop = template.PaperHeightMm - 54;
-                if (!Within(left, expectedLeft, HorizontalToleranceMm) ||
-                    !Within(field.WidthMm, 41, HorizontalToleranceMm) ||
+                if (!Within(right, template.PaperWidthMm - 5, HorizontalToleranceMm) ||
+                    field.WidthMm < 33 - HorizontalToleranceMm ||
+                    field.WidthMm > 41 + HorizontalToleranceMm ||
                     !Within(field.HeightMm, 9.5, VerticalToleranceMm) ||
                     (!Within(top, normalTop, VerticalToleranceMm) &&
                      !Within(top, corporateTop, VerticalToleranceMm)))

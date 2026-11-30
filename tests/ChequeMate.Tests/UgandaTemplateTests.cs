@@ -96,6 +96,7 @@ public class UgandaTemplateTests
 
         var sharedTemplates = await db.ChequeTemplates
             .Include(template => template.Fields)
+            .Include(template => template.BankProfile)
             .Where(template => template.IsEnabled &&
                                template.PaperWidthMm == 203 &&
                                template.PaperHeightMm == 101.6)
@@ -111,9 +112,41 @@ public class UgandaTemplateTests
             var words = template.Fields.Single(field => field.FieldType == FieldType.AmountInWords);
             Assert.Equal((30d, 56d, 113d, 19d),
                 (words.PositionXMm, words.PositionYMm, words.WidthMm, words.HeightMm));
+            Assert.Equal("2026-11-30-field-test-3", template.LayoutRevision);
+        }
+
+        var raisedDateBanks = new[]
+        {
+            "Exim Bank Uganda Limited",
+            "Stanbic Bank Uganda Limited"
+        };
+        foreach (var template in sharedTemplates.Where(template =>
+                     raisedDateBanks.Contains(template.BankProfile!.BankName)))
+        {
+            var date = template.Fields.Single(field => field.FieldType == FieldType.Date);
+            Assert.Equal(30.1, date.PositionYMm, 3);
+        }
+
+        foreach (var template in sharedTemplates.Where(template =>
+                     !raisedDateBanks.Contains(template.BankProfile!.BankName)))
+        {
             var date = template.Fields.Single(field => field.FieldType == FieldType.Date);
             Assert.Equal(34.1, date.PositionYMm, 3);
-            Assert.Equal("2026-11-30-field-test-2", template.LayoutRevision);
+        }
+
+        var centenaryUgx = sharedTemplates.Single(template =>
+            template.BankProfile!.BankName == "Centenary Rural Development Bank Limited");
+        var centenaryAmount = centenaryUgx.Fields.Single(field =>
+            field.FieldType == FieldType.AmountInFigures);
+        Assert.Equal(163, centenaryAmount.PositionXMm, 3);
+        Assert.Equal(35, centenaryAmount.WidthMm, 3);
+
+        foreach (var template in sharedTemplates.Where(template => template != centenaryUgx))
+        {
+            var amount = template.Fields.Single(field =>
+                field.FieldType == FieldType.AmountInFigures);
+            Assert.Equal(157, amount.PositionXMm, 3);
+            Assert.Equal(41, amount.WidthMm, 3);
         }
 
         var centenaryUsd = await db.ChequeTemplates

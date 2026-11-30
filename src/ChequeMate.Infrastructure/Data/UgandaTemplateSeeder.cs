@@ -6,7 +6,7 @@ namespace ChequeMate.Infrastructure.Data;
 
 public static class UgandaTemplateSeeder
 {
-    private const string LayoutRevision = "2026-11-30-field-test-2";
+    private const string LayoutRevision = "2026-11-30-field-test-3";
 
     // Confirmed by the 27 Nov 2026 Bank of India USD field test (DOC531.pdf).
     // The operator confirmed that the 203 x 101.6 mm leaves for BOI, DFCU,
@@ -71,24 +71,27 @@ public static class UgandaTemplateSeeder
         new(
             "Exim Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC518.pdf",
+            "USD", "US Dollars", "Cents", "DOC518.pdf; field test DOC542.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            SharedCorporate203AmountWords,
+            DateOffsetYMm: -4),
         new(
             "Stanbic Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC519.pdf",
+            "USD", "US Dollars", "Cents", "DOC519.pdf; field test DOC543.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            SharedCorporate203AmountWords,
+            DateOffsetYMm: -4),
         new(
             "Stanbic Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC520.pdf",
+            "UGX", "Uganda Shillings", "Cents", "DOC520.pdf; field test DOC545.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            SharedCorporate203AmountWords,
+            DateOffsetYMm: -4),
         new(
             "Centenary Rural Development Bank Limited",
             "Corporate 178 x 76 mm — USD — specimen",
@@ -99,14 +102,15 @@ public static class UgandaTemplateSeeder
         new(
             "Centenary Rural Development Bank Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC522.pdf",
+            "UGX", "Uganda Shillings", "Cents", "DOC522.pdf; field test DOC535.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            SharedCorporate203AmountWords,
+            AmountOffsetXMm: 6),
         new(
             "DFCU Bank Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC530.pdf",
+            "USD", "US Dollars", "Cents", "DOC530.pdf; field test DOC544.pdf",
             203, 101.6, true,
             SharedCorporate203Payee,
             SharedCorporate203AmountWords)
@@ -210,7 +214,7 @@ public static class UgandaTemplateSeeder
         var dateBaselineFromBottom = preset.UseCorporateAlternative ? 59.5 : 54;
         var date = new FieldBox(
             preset.PaperWidthMm - 48,
-            preset.PaperHeightMm - dateBaselineFromBottom - 8,
+            preset.PaperHeightMm - dateBaselineFromBottom - 8 + preset.DateOffsetYMm,
             43,
             8);
         template.Fields.Add(CreateField(
@@ -222,9 +226,9 @@ public static class UgandaTemplateSeeder
 
         var amountUpperEdgeFromBottom = preset.UseCorporateAlternative ? 54 : 44;
         var amount = new FieldBox(
-            preset.PaperWidthMm - 46,
+            preset.PaperWidthMm - 46 + preset.AmountOffsetXMm,
             preset.PaperHeightMm - amountUpperEdgeFromBottom,
-            41,
+            41 - preset.AmountOffsetXMm,
             9.5);
         template.Fields.Add(CreateField(
             FieldType.AmountInFigures,
@@ -266,7 +270,9 @@ public static class UgandaTemplateSeeder
         double PaperHeightMm,
         bool UseCorporateAlternative,
         FieldBox Payee,
-        FieldBox AmountWords);
+        FieldBox AmountWords,
+        double DateOffsetYMm = 0,
+        double AmountOffsetXMm = 0);
 
     private static FieldBox AddLeftPadding(FieldBox box, double ratio)
     {

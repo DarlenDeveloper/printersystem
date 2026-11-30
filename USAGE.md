@@ -1,4 +1,4 @@
-# ChequeMate 2.1.3 - Windows testing guide
+# ChequeMate 2.1.4 - Windows testing guide
 
 ChequeMate prints variable text onto pre-printed Ugandan bank cheque leaves. It does not print bank artwork or MICR encoding.
 
@@ -32,6 +32,9 @@ India, DFCU, Stanbic, Exim and Centenary UGX. Centenary USD is a different
 confirmed on the Bank of India USD field test `DOC531.pdf` on 27 November 2026.
 Bank of India UGX field test `DOC534.pdf` added 15% payee left padding and moved
 the shared 203 mm date field down 4 mm on 30 November 2026.
+The 30 November bank tests then locked DFCU (`DOC544.pdf`), Stanbic USD/UGX
+(`DOC543.pdf`/`DOC545.pdf`), and corrected Exim's date (`DOC542.pdf`) plus
+Centenary UGX's numeric amount (`DOC535.pdf`) with bank-specific offsets.
 
 ChequeMate enforces the BOU paper families and protected geometry:
 
