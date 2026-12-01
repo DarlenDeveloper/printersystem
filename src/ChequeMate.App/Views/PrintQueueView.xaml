@@ -115,7 +115,7 @@
                     <DataGridTextColumn Header="Bank" Binding="{Binding Template.BankProfile.BankName}" Width="170"/>
                     <DataGridTextColumn Header="Cheque type" Binding="{Binding Template.TemplateName}" Width="190"/>
                     <DataGridTextColumn Header="Payee" Binding="{Binding Payee}" Width="*"/>
-                    <DataGridTextColumn Header="Amount" Binding="{Binding AmountFigures, StringFormat=N2}" Width="110"/>
+                    <DataGridTextColumn Header="Amount" Binding="{Binding AmountDisplay}" Width="110"/>
                     <DataGridTextColumn Header="Date" Binding="{Binding ChequeDate, StringFormat=dd/MM/yyyy}" Width="95"/>
                     <DataGridTextColumn Header="Cheque #" Binding="{Binding ChequeNumber}" Width="90"/>
                     <DataGridTextColumn Header="Status" Binding="{Binding PrintStatus}" Width="80"/>

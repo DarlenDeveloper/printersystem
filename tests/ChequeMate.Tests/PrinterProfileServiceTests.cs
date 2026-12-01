@@ -41,7 +41,7 @@ public class PrinterProfileServiceTests
             service.Clear("EPSON L220 Series", 203, 101.6);
             var cleared = service.GetOrCreate("EPSON L220 Series", 203, 101.6);
             Assert.Null(cleared.PaperSourceName);
-            Assert.Equal(-10, cleared.Options.OffsetXMm);
+            Assert.Equal(0, cleared.Options.OffsetXMm);
             Assert.Equal(default, cleared.UpdatedAt);
         }
         finally
@@ -54,7 +54,7 @@ public class PrinterProfileServiceTests
     }
 
     [Fact]
-    public void GetOrCreate_UsesFieldTestedOffsetOnlyForEpsonL220Corporate203()
+    public void GetOrCreate_UsesNeutralOffsetForEveryUnsavedPrinterProfile()
     {
         var path = Path.Combine(
             Path.GetTempPath(),
@@ -68,7 +68,7 @@ public class PrinterProfileServiceTests
             var otherSize = service.GetOrCreate("EPSON L220 Series", 178, 76);
             var otherPrinter = service.GetOrCreate("Canon MAXIFY GX7040", 203, 101.6);
 
-            Assert.Equal(-10, tested.Options.OffsetXMm);
+            Assert.Equal(0, tested.Options.OffsetXMm);
             Assert.Equal(0, tested.Options.OffsetYMm);
             Assert.Equal(PrintMode.A4Positioned, tested.Options.Mode);
             Assert.Equal(FeedOrientation.LongEdgeFirst, tested.Options.FeedOrientation);

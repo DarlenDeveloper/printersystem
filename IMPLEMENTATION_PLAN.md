@@ -107,8 +107,10 @@ ChequeMate/
 - [x] Protected 16 mm MICR clear band and 51 mm restraint area
 - [x] No client-side scan/PDF importing or arbitrary template creation
 - [x] Specimen-derived test presets for Bank of India, Exim, Stanbic, Centenary, and DFCU
-- [x] Shared 203 × 101.6 mm field geometry confirmed by BOI USD field test DOC531
-- [x] Keep the different 178 × 76 mm Centenary USD geometry isolated
+- [x] Four independent measured layouts from `Cheque_Template_Measurements.docx`
+- [x] Separate measured A/B amount-in-words flow boxes
+- [x] Centenary UGX explicitly reuses Bank of India measurements
+- [x] Disable unmeasured Centenary USD instead of guessing coordinates
 - [x] Currency and leaf-series selection is controlled by each preset
 - [x] Retire generic layouts without deleting historical queue data
 - [ ] Promote specimen-derived layouts to verified only after physical overlay approval

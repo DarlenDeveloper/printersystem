@@ -62,34 +62,8 @@ public static class UgandaChequeStandardValidator
                 return $"Field '{label}' must be wholly inside the controlled 51 mm right-hand restraint area.";
             }
 
-            if (field.FieldType == FieldType.AmountInFigures)
-            {
-                var normalTop = template.PaperHeightMm - 44;
-                var corporateTop = template.PaperHeightMm - 54;
-                if (!Within(right, template.PaperWidthMm - 5, HorizontalToleranceMm) ||
-                    field.WidthMm < 33 - HorizontalToleranceMm ||
-                    field.WidthMm > 41 + HorizontalToleranceMm ||
-                    !Within(field.HeightMm, 9.5, VerticalToleranceMm) ||
-                    (!Within(top, normalTop, VerticalToleranceMm) &&
-                     !Within(top, corporateTop, VerticalToleranceMm)))
-                {
-                    return $"Field '{label}' does not match a BOU amount-box position.";
-                }
-            }
-
-            if (field.FieldType == FieldType.Date)
-            {
-                var normalBaseline = template.PaperHeightMm - 54;
-                var corporateBaseline = template.PaperHeightMm - 63.5;
-                var fieldTestedCorporateBaseline = template.PaperHeightMm - 59.5;
-                if (!Within(right, template.PaperWidthMm - 5, HorizontalToleranceMm) ||
-                    (!Within(bottom, normalBaseline, VerticalToleranceMm) &&
-                     !Within(bottom, corporateBaseline, VerticalToleranceMm) &&
-                     !Within(bottom, fieldTestedCorporateBaseline, VerticalToleranceMm)))
-                {
-                    return $"Field '{label}' does not match a BOU date-line position.";
-                }
-            }
+            // Exact field coordinates are bank-specific measurements. BOU safety
+            // validation controls the paper family and protected zones only.
         }
 
         return null;

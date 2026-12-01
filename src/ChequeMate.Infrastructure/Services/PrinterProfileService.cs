@@ -128,11 +128,6 @@ public sealed class PrinterProfileService : IPrinterProfileService
         double chequeWidthMm,
         double chequeHeightMm)
     {
-        var isFieldTestedEpson203 =
-            printerName.Contains("L220", StringComparison.OrdinalIgnoreCase) &&
-            Math.Abs(chequeWidthMm - 203) < 0.05 &&
-            Math.Abs(chequeHeightMm - 101.6) < 0.05;
-
         return new PrinterProfile
         {
             PrinterName = printerName,
@@ -143,7 +138,7 @@ public sealed class PrinterProfileService : IPrinterProfileService
                 Mode = PrintMode.A4Positioned,
                 FeedOrientation = FeedOrientation.LongEdgeFirst,
                 PaperAlignment = PaperAlignment.Right,
-                OffsetXMm = isFieldTestedEpson203 ? -10 : 0,
+                OffsetXMm = 0,
                 OffsetYMm = 0
             }
         };

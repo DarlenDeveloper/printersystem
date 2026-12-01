@@ -6,16 +6,8 @@ namespace ChequeMate.Infrastructure.Data;
 
 public static class UgandaTemplateSeeder
 {
-    private const string LayoutRevision = "2026-11-30-field-test-3";
-
-    // Confirmed by the 27 Nov 2026 Bank of India USD field test (DOC531.pdf).
-    // The operator confirmed that the 203 x 101.6 mm leaves for BOI, DFCU,
-    // Stanbic, Exim and Centenary UGX use the same writable field geometry.
-    // Printer-specific movement (EPSON L220: X -10 mm, Y 0 mm in the test)
-    // remains in PrinterProfileService and is shared by physical paper size.
-    private static readonly FieldBox SharedCorporate203Payee =
-        AddLeftPadding(new FieldBox(10, 43, 133, 8), 0.15);
-    private static readonly FieldBox SharedCorporate203AmountWords = new(30, 56, 113, 19);
+    private const string LayoutRevision = "2026-12-01-final-measurements";
+    private const string MeasurementReference = "Cheque_Template_Measurements.docx";
 
     // Retained as the known institution catalogue. Only banks with specimen-backed
     // presets are marked supported and exposed in the client picker.
@@ -52,68 +44,86 @@ public static class UgandaTemplateSeeder
         "Yako Bank Uganda Limited"
     ];
 
+    private static readonly LayoutDefinition DfcuLayout = new(
+        new FieldBox(11, 37, 121, 10),
+        new FieldBox(35, 48, 107, 10),
+        new FieldBox(6, 61, 137, 10),
+        new FieldBox(163, 30, 35, 10),
+        new FieldBox(157, 48, 41, 10));
+
+    // The source measured EXIM from the top-right. These are its documented
+    // top-left conversions: X left = 205 - X right - field width.
+    private static readonly LayoutDefinition EximLayout = new(
+        new FieldBox(13, 39, 107, 10),
+        new FieldBox(25, 49, 115, 10),
+        new FieldBox(8, 60, 132, 10),
+        new FieldBox(159, 27, 42, 10),
+        new FieldBox(155, 47, 47, 10));
+
+    private static readonly LayoutDefinition StanbicLayout = new(
+        new FieldBox(11, 35, 138, 10),
+        new FieldBox(34, 50, 115, 10),
+        new FieldBox(5, 60, 145, 10),
+        new FieldBox(162, 29, 36, 10),
+        new FieldBox(156, 46, 41, 10));
+
+    private static readonly LayoutDefinition BoiCentenaryLayout = new(
+        new FieldBox(10, 37, 133, 10),
+        new FieldBox(31, 49, 112, 10),
+        new FieldBox(6, 60, 138, 10),
+        new FieldBox(161, 27, 36, 10),
+        new FieldBox(156, 47, 41, 10));
+
     private static readonly PresetDefinition[] Presets =
     [
         new(
             "Bank of India (Uganda) Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC517.pdf; field test DOC534.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            "UGX", "Uganda Shillings", "Cents",
+            $"{MeasurementReference}; DOC517.pdf; DOC534.pdf",
+            203, 101.6, BoiCentenaryLayout),
         new(
             "Bank of India (Uganda) Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC523.pdf; field test DOC531.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords),
+            "USD", "US Dollars", "Cents",
+            $"{MeasurementReference}; DOC523.pdf; DOC531.pdf",
+            203, 101.6, BoiCentenaryLayout),
         new(
             "Exim Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC518.pdf; field test DOC542.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords,
-            DateOffsetYMm: -4),
+            "USD", "US Dollars", "Cents",
+            $"{MeasurementReference}; DOC518.pdf; DOC542.pdf; DOC547.pdf",
+            203, 101.6, EximLayout),
         new(
             "Stanbic Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC519.pdf; field test DOC543.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords,
-            DateOffsetYMm: -4),
+            "USD", "US Dollars", "Cents",
+            $"{MeasurementReference}; DOC519.pdf; DOC543.pdf; DOC547.pdf",
+            203, 101.6, StanbicLayout),
         new(
             "Stanbic Bank Uganda Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC520.pdf; field test DOC545.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords,
-            DateOffsetYMm: -4),
-        new(
-            "Centenary Rural Development Bank Limited",
-            "Corporate 178 x 76 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC521.pdf",
-            178, 76, false,
-            new FieldBox(10, 26, 107, 8),
-            new FieldBox(30, 37, 87, 17)),
+            "UGX", "Uganda Shillings", "Cents",
+            $"{MeasurementReference}; DOC520.pdf; DOC545.pdf; DOC546.pdf",
+            203, 101.6, StanbicLayout),
         new(
             "Centenary Rural Development Bank Limited",
             "Corporate 203 x 101.6 mm — UGX — specimen",
-            "UGX", "Uganda Shillings", "Cents", "DOC522.pdf; field test DOC535.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords,
-            AmountOffsetXMm: 6),
+            "UGX", "Uganda Shillings", "Cents",
+            $"{MeasurementReference}; DOC522.pdf; DOC535.pdf; DOC546.pdf",
+            203, 101.6, BoiCentenaryLayout),
+        new(
+            "DFCU Bank Limited",
+            "Corporate 203 x 101.6 mm — UGX — specimen",
+            "UGX", "Uganda Shillings", "Cents",
+            $"{MeasurementReference}; final DFCU layout",
+            203, 101.6, DfcuLayout),
         new(
             "DFCU Bank Limited",
             "Corporate 203 x 101.6 mm — USD — specimen",
-            "USD", "US Dollars", "Cents", "DOC530.pdf; field test DOC544.pdf",
-            203, 101.6, true,
-            SharedCorporate203Payee,
-            SharedCorporate203AmountWords)
+            "USD", "US Dollars", "Cents",
+            $"{MeasurementReference}; DOC530.pdf; DOC544.pdf; DOC546.pdf",
+            203, 101.6, DfcuLayout)
     ];
 
     public static void Seed(AppDbContext db)
@@ -197,43 +207,32 @@ public static class UgandaTemplateSeeder
 
     private static void AddFields(ChequeTemplate template, PresetDefinition preset)
     {
+        var layout = preset.Layout;
         template.Fields.Add(CreateField(
             FieldType.Payee,
             "Payee",
-            preset.Payee,
+            layout.Payee,
             10));
         template.Fields.Add(CreateField(
             FieldType.AmountInWords,
-            "Amount in words",
-            preset.AmountWords,
+            "Amount in words A",
+            layout.AmountWordsA,
             9));
-
-        // DOC534 showed the original corporate date position colliding with the
-        // preprinted reference number. The shared 203 mm leaf needs the date
-        // baseline 4 mm lower, immediately above its printed date line.
-        var dateBaselineFromBottom = preset.UseCorporateAlternative ? 59.5 : 54;
-        var date = new FieldBox(
-            preset.PaperWidthMm - 48,
-            preset.PaperHeightMm - dateBaselineFromBottom - 8 + preset.DateOffsetYMm,
-            43,
-            8);
+        template.Fields.Add(CreateField(
+            FieldType.AmountInWords,
+            "Amount in words B",
+            layout.AmountWordsB,
+            9));
         template.Fields.Add(CreateField(
             FieldType.Date,
             "Date",
-            date,
+            layout.Date,
             10,
             TextAlignment.Right));
-
-        var amountUpperEdgeFromBottom = preset.UseCorporateAlternative ? 54 : 44;
-        var amount = new FieldBox(
-            preset.PaperWidthMm - 46 + preset.AmountOffsetXMm,
-            preset.PaperHeightMm - amountUpperEdgeFromBottom,
-            41 - preset.AmountOffsetXMm,
-            9.5);
         template.Fields.Add(CreateField(
             FieldType.AmountInFigures,
             "Amount in figures",
-            amount,
+            layout.AmountFigures,
             10,
             TextAlignment.Left,
             true));
@@ -268,17 +267,14 @@ public static class UgandaTemplateSeeder
         string SpecimenReference,
         double PaperWidthMm,
         double PaperHeightMm,
-        bool UseCorporateAlternative,
-        FieldBox Payee,
-        FieldBox AmountWords,
-        double DateOffsetYMm = 0,
-        double AmountOffsetXMm = 0);
+        LayoutDefinition Layout);
 
-    private static FieldBox AddLeftPadding(FieldBox box, double ratio)
-    {
-        var padding = box.Width * ratio;
-        return box with { X = box.X + padding, Width = box.Width - padding };
-    }
+    private sealed record LayoutDefinition(
+        FieldBox Payee,
+        FieldBox AmountWordsA,
+        FieldBox AmountWordsB,
+        FieldBox Date,
+        FieldBox AmountFigures);
 
     private readonly record struct FieldBox(double X, double Y, double Width, double Height);
 }

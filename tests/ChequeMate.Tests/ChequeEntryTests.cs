@@ -4,6 +4,19 @@ namespace ChequeMate.Tests;
 
 public class ChequeEntryTests
 {
+    [Theory]
+    [InlineData("1000000", "1,000,000")]
+    [InlineData("5000.5", "5,000.50")]
+    public void AmountDisplay_MatchesPrintedAmountFormatting(string input, string expected)
+    {
+        var entry = new ChequeEntry
+        {
+            AmountFigures = decimal.Parse(input, System.Globalization.CultureInfo.InvariantCulture)
+        };
+
+        Assert.Equal(expected, entry.AmountDisplay);
+    }
+
     [Fact]
     public void LastPrintError_ReturnsReasonFromLatestFailedAttempt()
     {

@@ -19,7 +19,14 @@ public class ChequePrintEngine
     {
         graphics.PageUnit = GraphicsUnit.Millimeter;
 
-        foreach (var field in template.Fields)
+        var amountWordFields = template.Fields
+            .Where(field => field.FieldType == FieldType.AmountInWords)
+            .OrderBy(field => field.PositionYMm)
+            .ThenBy(field => field.PositionXMm)
+            .ToList();
+
+        foreach (var field in template.Fields.Where(field =>
+                     field.FieldType != FieldType.AmountInWords))
         {
             var text = GetFieldText(field, entry);
             if (string.IsNullOrEmpty(text)) continue;
@@ -40,13 +47,14 @@ public class ChequePrintEngine
             };
             format.LineAlignment = StringAlignment.Center;
             format.Trimming = StringTrimming.None;
-            format.FormatFlags = StringFormatFlags.LineLimit;
-            if (field.FieldType != FieldType.AmountInWords)
-                format.FormatFlags |= StringFormatFlags.NoWrap;
+            format.FormatFlags = StringFormatFlags.LineLimit | StringFormatFlags.NoWrap;
 
             var rect = new RectangleF(x, y, width, height);
             DrawFittedText(graphics, text, field, rect, format, brush);
         }
+
+        if (amountWordFields.Count > 0 && !string.IsNullOrWhiteSpace(entry.AmountWords))
+            DrawFlowedAmountWords(graphics, entry.AmountWords, amountWordFields, template);
     }
 
     /// <summary>
@@ -125,6 +133,117 @@ public class ChequePrintEngine
         amount.ToString(
             amount == decimal.Truncate(amount) ? "#,##0" : "#,##0.00",
             CultureInfo.InvariantCulture);
+
+    private static void DrawFlowedAmountWords(
+        Graphics graphics,
+        string text,
+        IReadOnlyList<TemplateField> fields,
+        ChequeTemplate template)
+    {
+        var firstField = fields[0];
+        var fontStyle = firstField.IsBold ? FontStyle.Bold : FontStyle.Regular;
+        using var brush = new SolidBrush(Color.Black);
+        using var measureFormat = new StringFormat
+        {
+            Alignment = StringAlignment.Near,
+            LineAlignment = StringAlignment.Center,
+            Trimming = StringTrimming.None,
+            FormatFlags = StringFormatFlags.LineLimit | StringFormatFlags.NoWrap
+        };
+
+        var rectangles = fields.Select(field => new RectangleF(
+            (float)(field.PositionXMm + template.OffsetXMm),
+            (float)(field.PositionYMm + template.OffsetYMm),
+            (float)field.WidthMm,
+            (float)field.HeightMm)).ToList();
+
+        for (var size = (float)firstField.FontSizePt; size >= 7f; size -= 0.5f)
+        {
+            using var font = new Font(firstField.FontFamily, size, fontStyle);
+            if (!TryFlowText(graphics, text, font, rectangles, measureFormat, out var lines))
+                continue;
+
+            for (var index = 0; index < lines.Count; index++)
+            {
+                if (string.IsNullOrEmpty(lines[index]))
+                    continue;
+
+                using var drawFormat = new StringFormat(measureFormat)
+                {
+                    Alignment = fields[index].Alignment switch
+                    {
+                        Core.Enums.TextAlignment.Center => StringAlignment.Center,
+                        Core.Enums.TextAlignment.Right => StringAlignment.Far,
+                        _ => StringAlignment.Near
+                    }
+                };
+                graphics.DrawString(lines[index], font, brush, rectangles[index], drawFormat);
+            }
+
+            return;
+        }
+
+        throw new InvalidOperationException(
+            "The amount-in-words text does not fit the two measured cheque lines. " +
+            "Reduce the amount wording before printing.");
+    }
+
+    private static bool TryFlowText(
+        Graphics graphics,
+        string text,
+        Font font,
+        IReadOnlyList<RectangleF> rectangles,
+        StringFormat format,
+        out List<string> lines)
+    {
+        var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        lines = new List<string>(rectangles.Count);
+        var wordIndex = 0;
+
+        foreach (var rectangle in rectangles)
+        {
+            if (wordIndex >= words.Length)
+            {
+                lines.Add(string.Empty);
+                continue;
+            }
+
+            var line = words[wordIndex];
+            if (!Fits(graphics, line, font, rectangle, format))
+                return false;
+            wordIndex++;
+
+            while (wordIndex < words.Length)
+            {
+                var candidate = $"{line} {words[wordIndex]}";
+                if (!Fits(graphics, candidate, font, rectangle, format))
+                    break;
+                line = candidate;
+                wordIndex++;
+            }
+
+            lines.Add(line);
+        }
+
+        return wordIndex == words.Length;
+    }
+
+    private static bool Fits(
+        Graphics graphics,
+        string text,
+        Font font,
+        RectangleF rectangle,
+        StringFormat format)
+    {
+        graphics.MeasureString(
+            text,
+            font,
+            new SizeF(rectangle.Width, rectangle.Height),
+            format,
+            out var charactersFitted,
+            out var linesFilled);
+        return charactersFitted == text.Length && linesFilled <= 1;
+    }
 
     private static void DrawFittedText(
         Graphics graphics,

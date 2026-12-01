@@ -1,5 +1,6 @@
 using ChequeMate.Core.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Globalization;
 
 namespace ChequeMate.Core.Models;
 
@@ -21,6 +22,11 @@ public class ChequeEntry
 
     public ChequeTemplate? Template { get; set; }
     public ICollection<PrintHistory> PrintHistories { get; set; } = new List<PrintHistory>();
+
+    [NotMapped]
+    public string AmountDisplay => AmountFigures.ToString(
+        AmountFigures == decimal.Truncate(AmountFigures) ? "#,##0" : "#,##0.00",
+        CultureInfo.InvariantCulture);
 
     [NotMapped]
     public string? LastPrintError

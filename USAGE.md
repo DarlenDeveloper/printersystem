@@ -1,4 +1,4 @@
-# ChequeMate 2.1.4 - Windows testing guide
+# ChequeMate 2.2.0 - Windows testing guide
 
 ChequeMate prints variable text onto pre-printed Ugandan bank cheque leaves. It does not print bank artwork or MICR encoding.
 
@@ -23,18 +23,14 @@ Clients do not import scans or PDFs and do not create Windows paper forms. They 
 - Bank of India (Uganda): 203 × 101.6 mm, UGX and USD
 - Exim Bank Uganda: 203 × 101.6 mm, USD
 - Stanbic Bank Uganda: 203 × 101.6 mm, UGX and USD
-- Centenary Bank: 178 × 76 mm USD and 203 × 101.6 mm UGX
-- DFCU Bank: 203 × 101.6 mm, USD
+- Centenary Bank: 203 × 101.6 mm, UGX (uses the final Bank of India measurements)
+- DFCU Bank: 203 × 101.6 mm, UGX and USD
 
-The 203 × 101.6 mm presets use one field-tested writable geometry for Bank of
-India, DFCU, Stanbic, Exim and Centenary UGX. Centenary USD is a different
-178 × 76 mm leaf and keeps its own geometry. The shared 203 mm geometry was
-confirmed on the Bank of India USD field test `DOC531.pdf` on 27 November 2026.
-Bank of India UGX field test `DOC534.pdf` added 15% payee left padding and moved
-the shared 203 mm date field down 4 mm on 30 November 2026.
-The 30 November bank tests then locked DFCU (`DOC544.pdf`), Stanbic USD/UGX
-(`DOC543.pdf`/`DOC545.pdf`), and corrected Exim's date (`DOC542.pdf`) plus
-Centenary UGX's numeric amount (`DOC535.pdf`) with bank-specific offsets.
+Version 2.2.0 uses the four final coordinate tables in
+`Cheque_Template_Measurements.docx`. DFCU, EXIM, Stanbic, and Bank of
+India/Centenary each have independent measured geometry. Amount wording flows
+from the measured A line into the measured B line. Centenary USD is disabled
+because the final measurement report does not define it.
 
 ChequeMate enforces the BOU paper families and protected geometry:
 
@@ -64,11 +60,10 @@ Choose:
 - **Paper guide position**: start with **Right guide** and use the same guide every time.
 - **Calibration X/Y**: leave both at `0` for the first test.
 
-For the Epson L220 used in the 27 November 2026 Bank of India test, the confirmed
-setup was A4 positioned, rear paper feed, long edge first, right guide,
-Calibration X `-10` mm and Y `0` mm. Save it once and ChequeMate will reuse it
-for all 203 × 101.6 mm presets on that printer. Do not assume the same offset for
-a different printer.
+New printer profiles start at neutral Calibration X `0` mm and Y `0` mm.
+Calibration belongs to the individual printer/feed path and is never baked into
+bank coordinates. Existing saved corrections, such as the tested Epson profile,
+are preserved during upgrade.
 
 No custom paper form is required in A4-positioned mode.
 
