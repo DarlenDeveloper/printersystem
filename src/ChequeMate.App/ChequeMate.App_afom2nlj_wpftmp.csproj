@@ -1,0 +1,279 @@
+<Project>
+  <PropertyGroup>
+    <AssemblyName>ChequeMate.App</AssemblyName>
+    <IntermediateOutputPath>obj/Release/net8.0-windows10.0.19041.0/win-x64/</IntermediateOutputPath>
+    <BaseIntermediateOutputPath>obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/</MSBuildProjectExtensionsPath>
+    <_TargetAssemblyProjectName>ChequeMate.App</_TargetAssemblyProjectName>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
+    <Company>ChequeMate</Company>
+    <Product>ChequeMate</Product>
+    <Description>Cheque template, queue, calibration, and printing application.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChequeMate.Core\ChequeMate.Core.csproj" />
+    <ProjectReference Include="..\ChequeMate.Infrastructure\ChequeMate.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/Accessibility.dll" />
+    <ReferencePath Include="/Users/user/Desktop/printersystem/src/ChequeMate.Core/bin/Release/net8.0-windows/ChequeMate.Core.dll" />
+    <ReferencePath Include="/Users/user/Desktop/printersystem/src/ChequeMate.Infrastructure/bin/Release/net8.0-windows/ChequeMate.Infrastructure.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/communitytoolkit.mvvm/8.3.2/lib/net8.0-windows10.0.17763/CommunityToolkit.Mvvm.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.CSharp.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.data.sqlite.core/8.0.11/lib/net8.0/Microsoft.Data.Sqlite.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.entityframeworkcore.abstractions/8.0.11/lib/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.entityframeworkcore/8.0.11/lib/net8.0/Microsoft.EntityFrameworkCore.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.entityframeworkcore.relational/8.0.11/lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.entityframeworkcore.sqlite.core/8.0.11/lib/net8.0/Microsoft.EntityFrameworkCore.Sqlite.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.caching.abstractions/8.0.0/lib/net8.0/Microsoft.Extensions.Caching.Abstractions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.caching.memory/8.0.1/lib/net8.0/Microsoft.Extensions.Caching.Memory.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.configuration.abstractions/8.0.0/lib/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.dependencyinjection.abstractions/8.0.2/lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.dependencyinjection/8.0.1/lib/net8.0/Microsoft.Extensions.DependencyInjection.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.dependencymodel/8.0.2/lib/net8.0/Microsoft.Extensions.DependencyModel.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.logging.abstractions/8.0.2/lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.logging/8.0.1/lib/net8.0/Microsoft.Extensions.Logging.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.options/8.0.2/lib/net8.0/Microsoft.Extensions.Options.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.extensions.primitives/8.0.0/lib/net8.0/Microsoft.Extensions.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.Core.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.AccessControl.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/Microsoft.Win32.SystemEvents.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windows.sdk.net.ref/10.0.19041.56/lib/net8.0/Microsoft.Windows.SDK.NET.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/netstandard.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationCore.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.Aero.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.Aero2.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.AeroLite.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.Classic.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.Luna.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationFramework.Royale.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/PresentationUI.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/ReachFramework.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/sqlitepclraw.bundle_e_sqlite3/2.1.6/lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/sqlitepclraw.core/2.1.6/lib/netstandard2.0/SQLitePCLRaw.core.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/sqlitepclraw.provider.e_sqlite3/2.1.6/lib/net6.0-windows7.0/SQLitePCLRaw.provider.e_sqlite3.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.AppContext.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Buffers.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.CodeDom.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Concurrent.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Immutable.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.NonGeneric.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Specialized.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Annotations.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.DataAnnotations.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.EventBasedAsync.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.TypeConverter.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Configuration.ConfigurationManager.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Core.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.Common.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.DataSetExtensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Contracts.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.DiagnosticSource.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Diagnostics.EventLog.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.FileVersionInfo.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Diagnostics.PerformanceCounter.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Process.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.StackTrace.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TextWriterTraceListener.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tools.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TraceSource.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tracing.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.DirectoryServices.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/system.drawing.common/8.0.10/lib/net8.0/System.Drawing.Common.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Dynamic.Runtime.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Asn1.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Tar.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Calendars.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.Brotli.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.FileSystem.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.ZipFile.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.AccessControl.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.DriveInfo.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Watcher.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.IsolatedStorage.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.MemoryMappedFiles.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.IO.Packaging.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.AccessControl.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.UnmanagedMemoryStream.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Expressions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Parallel.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Queryable.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Memory.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.Json.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.HttpListener.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Mail.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NameResolution.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NetworkInformation.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Ping.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Quic.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Requests.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Security.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.ServicePoint.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Sockets.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebClient.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebHeaderCollection.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebProxy.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.Client.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.Vectors.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ObjectModel.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Printing.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.DispatchProxy.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.ILGeneration.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.Lightweight.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Metadata.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.TypeExtensions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Resources.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Reader.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.ResourceManager.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Writer.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.Unsafe.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.VisualC.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Handles.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.JavaScript.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Intrinsics.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Loader.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Numerics.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Formatters.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Json.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Xml.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.AccessControl.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Claims.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Algorithms.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Cng.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Csp.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Encoding.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.OpenSsl.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Security.Cryptography.Pkcs.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Primitives.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Security.Cryptography.ProtectedData.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.X509Certificates.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Security.Cryptography.Xml.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Security.Permissions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.Windows.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.SecureString.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceModel.Web.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceProcess.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.CodePages.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encodings.Web.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Json.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.RegularExpressions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Threading.AccessControl.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Channels.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Overlapped.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Dataflow.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Parallel.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Thread.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.ThreadPool.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Timer.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.Local.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ValueTuple.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.HttpUtility.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Controls.Ribbon.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Windows.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Extensions.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Input.Manipulations.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Windows.Presentation.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/System.Xaml.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Linq.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.ReaderWriter.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Serialization.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XDocument.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlDocument.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlSerializer.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.dll" />
+    <ReferencePath Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.XDocument.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/UIAutomationClient.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/UIAutomationClientSideProviders.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/UIAutomationProvider.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/UIAutomationTypes.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windowsdesktop.app.ref/8.0.34/ref/net8.0/WindowsBase.dll" />
+    <ReferencePath Include="/private/tmp/chequemate-nuget/microsoft.windows.sdk.net.ref/10.0.19041.56/lib/net8.0/WinRT.Runtime.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/Release/net8.0-windows10.0.19041.0/win-x64/MainWindow.g.cs" />
+    <Compile Include="/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/Release/net8.0-windows10.0.19041.0/win-x64/Views/ChequeEntryView.g.cs" />
+    <Compile Include="/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/Release/net8.0-windows10.0.19041.0/win-x64/Views/PrintQueueView.g.cs" />
+    <Compile Include="/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/Release/net8.0-windows10.0.19041.0/win-x64/App.g.cs" />
+    <Compile Include="/Users/user/Desktop/printersystem/src/ChequeMate.App/obj/Release/net8.0-windows10.0.19041.0/win-x64/GeneratedInternalTypeHelper.g.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="/private/tmp/dotnet-chequemate/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/../analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/../analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/communitytoolkit.mvvm/8.3.2/analyzers/dotnet/roslyn4.3/cs/CommunityToolkit.Mvvm.CodeFixers.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/communitytoolkit.mvvm/8.3.2/analyzers/dotnet/roslyn4.3/cs/CommunityToolkit.Mvvm.SourceGenerators.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/microsoft.entityframeworkcore.analyzers/8.0.11/analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/microsoft.extensions.logging.abstractions/8.0.2/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/microsoft.extensions.options/8.0.2/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Options.SourceGeneration.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.ComInterfaceGenerator.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.JavaScript.JSImportGenerator.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.LibraryImportGenerator.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.SourceGeneration.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/System.Text.Json.SourceGeneration.dll" />
+    <Analyzer Include="/private/tmp/dotnet-chequemate/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/System.Text.RegularExpressions.Generator.dll" />
+    <Analyzer Include="/private/tmp/chequemate-nuget/microsoft.windows.sdk.net.ref/10.0.19041.56/analyzers/dotnet/cs/WinRT.SourceGenerator.dll" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
